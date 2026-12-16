@@ -29,15 +29,26 @@
         <a href="#contact">ติดต่อ / สั่งซื้อ</a>
       </nav>
 
-      <button
-        type="button"
-        id="open-cart-btn"
-        class="cart-trigger"
-        aria-haspopup="dialog"
-        aria-controls="cart-modal"
-      >
-        ตะกร้า (<span id="cart-count">0</span>)
-      </button>
+      <div class="header-actions">
+        <button
+          type="button"
+          id="open-auth-btn"
+          class="cart-trigger"
+          aria-haspopup="dialog"
+          aria-controls="auth-modal"
+        >
+          สมาชิก / เข้าสู่ระบบ
+        </button>
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="cart-trigger"
+          aria-haspopup="dialog"
+          aria-controls="cart-modal"
+        >
+          ตะกร้า (<span id="cart-count">0</span>)
+        </button>
+      </div>
     </div>
   </header>
 
@@ -367,6 +378,60 @@
     </div>
   </div>
 
+  <!-- Accessible Auth / Member Dashboard Modal -->
+  <div id="auth-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+    <div class="modal-backdrop" data-close-auth></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="auth-title">ระบบสมาชิก</h2>
+        <button type="button" id="close-auth-btn" class="btn btn-outline" aria-label="ปิดหน้าต่างสมาชิก">ปิด</button>
+      </div>
+
+      <div id="auth-guest-view">
+        <div class="auth-tabs" role="tablist" aria-label="เลือกเข้าสู่ระบบหรือสมัครสมาชิก">
+          <button type="button" id="tab-login" class="filter-btn is-active" role="tab" aria-selected="true">
+            เข้าสู่ระบบ
+          </button>
+          <button type="button" id="tab-signup" class="filter-btn" role="tab" aria-selected="false">
+            สมัครสมาชิก
+          </button>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div class="form-row" id="auth-name-row" hidden>
+            <label for="auth-name">ชื่อที่แสดง</label>
+            <input id="auth-name" type="text" placeholder="เช่น วุฒิชัย" />
+          </div>
+          <div class="form-row">
+            <label for="auth-email">อีเมล</label>
+            <input id="auth-email" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-row">
+            <label for="auth-password">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+            <input id="auth-password" type="password" required minlength="6" placeholder="••••••" />
+          </div>
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-full">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+
+      <div id="auth-member-view" hidden>
+        <div class="member-box">
+          <p><strong>ยินดีต้อนรับ:</strong> <span id="member-name-display">-</span></p>
+          <p><strong>อีเมล:</strong> <span id="member-email-display">-</span></p>
+        </div>
+        <h3>License Key ของฉัน</h3>
+        <div id="member-licenses-list" class="cart-items"></div>
+        <div class="card-actions">
+          <button type="button" id="refresh-licenses-btn" class="btn btn-outline">รีเฟรชรายการคีย์</button>
+          <button type="button" id="logout-btn" class="btn btn-outline">ออกจากระบบ</button>
+        </div>
+      </div>
+
+      <p id="auth-status" class="form-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>

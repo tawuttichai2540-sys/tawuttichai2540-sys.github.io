@@ -133,6 +133,9 @@
     if (e.key === "Escape" && !cartModal.hidden) {
       closeCart();
     }
+    if (e.key === "Escape" && authModal && !authModal.hidden) {
+      closeAuth();
+    }
   });
 
   copyOrderBtn.addEventListener("click", async () => {
@@ -240,4 +243,195 @@
   });
 
   renderCart();
+
+  // ==================== SUPABASE MEMBER SYSTEM ====================
+  const SUPABASE_URL = "https://txcbltinlzpmxcwjxojd.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_TSU0c6RgV69-Wrd6SVkSBw_jKIwgF-t";
+  const sb =
+    window.supabase && typeof window.supabase.createClient === "function"
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+  const openAuthBtn = document.getElementById("open-auth-btn");
+  const closeAuthBtn = document.getElementById("close-auth-btn");
+  const authModal = document.getElementById("auth-modal");
+  const authGuestView = document.getElementById("auth-guest-view");
+  const authMemberView = document.getElementById("auth-member-view");
+  const tabLogin = document.getElementById("tab-login");
+  const tabSignup = document.getElementById("tab-signup");
+  const authNameRow = document.getElementById("auth-name-row");
+  const authForm = document.getElementById("auth-form");
+  const authSubmitBtn = document.getElementById("auth-submit-btn");
+  const authStatus = document.getElementById("auth-status");
+  const memberNameDisplay = document.getElementById("member-name-display");
+  const memberEmailDisplay = document.getElementById("member-email-display");
+  const memberLicensesList = document.getElementById("member-licenses-list");
+  const refreshLicensesBtn = document.getElementById("refresh-licenses-btn");
+  const logoutBtn = document.getElementById("logout-btn");
+
+  let authMode = "login"; // "login" or "signup"
+  let currentUser = null;
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    const isSignup = mode === "signup";
+    tabLogin.classList.toggle("is-active", !isSignup);
+    tabLogin.setAttribute("aria-selected", String(!isSignup));
+    tabSignup.classList.toggle("is-active", isSignup);
+    tabSignup.setAttribute("aria-selected", String(isSignup));
+    authNameRow.hidden = !isSignup;
+    authSubmitBtn.textContent = isSignup ? "สมัครสมาชิก" : "เข้าสู่ระบบ";
+    authStatus.textContent = "";
+  }
+
+  async function loadMemberLicenses(user) {
+    if (!sb || !user) return;
+    memberLicensesList.innerHTML = "<p>กำลังโหลดข้อมูล...</p>";
+    try {
+      const { data, error } = await sb
+        .from("member_licenses")
+        .select("product_name, license_key, status")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        memberLicensesList.innerHTML =
+          "<p>ยังไม่มีตาราง License Key หรือยังไม่มีคีย์ในระบบ — หากสั่งซื้อแล้วสามารถแจ้งแอดมินเพื่อเพิ่มคีย์ให้ได้ครับ</p>";
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        memberLicensesList.innerHTML = "<p>ยังไม่มี License Key ในบัญชีนี้</p>";
+        return;
+      }
+
+      memberLicensesList.innerHTML = "";
+      data.forEach((row) => {
+        const div = document.createElement("div");
+        div.className = "cart-row";
+        div.innerHTML = `<div><strong>${row.product_name}</strong><br><small>Key: ${row.license_key}</small></div><span>${row.status}</span>`;
+        memberLicensesList.appendChild(div);
+      });
+    } catch {
+      memberLicensesList.innerHTML = "<p>ไม่สามารถโหลดข้อมูลคีย์ได้ในขณะนี้</p>";
+    }
+  }
+
+  function updateAuthUI(user) {
+    currentUser = user || null;
+    if (currentUser) {
+      const displayName =
+        (currentUser.user_metadata && currentUser.user_metadata.display_name) ||
+        currentUser.email;
+      openAuthBtn.textContent = `บัญชี: ${displayName}`;
+      authGuestView.hidden = true;
+      authMemberView.hidden = false;
+      memberNameDisplay.textContent = displayName;
+      memberEmailDisplay.textContent = currentUser.email || "-";
+
+      const contactEmailInput = document.getElementById("contact-email");
+      if (contactEmailInput && !contactEmailInput.value.trim() && currentUser.email) {
+        contactEmailInput.value = currentUser.email;
+      }
+      loadMemberLicenses(currentUser);
+    } else {
+      openAuthBtn.textContent = "สมาชิก / เข้าสู่ระบบ";
+      authGuestView.hidden = false;
+      authMemberView.hidden = true;
+    }
+  }
+
+  function openAuth() {
+    lastFocusedEl = document.activeElement;
+    authStatus.textContent = "";
+    authModal.hidden = false;
+    closeAuthBtn.focus();
+  }
+
+  function closeAuth() {
+    authModal.hidden = true;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  if (openAuthBtn && authModal) {
+    openAuthBtn.addEventListener("click", openAuth);
+    closeAuthBtn.addEventListener("click", closeAuth);
+    authModal.addEventListener("click", (e) => {
+      if (e.target && e.target.hasAttribute("data-close-auth")) {
+        closeAuth();
+      }
+    });
+    tabLogin.addEventListener("click", () => setAuthMode("login"));
+    tabSignup.addEventListener("click", () => setAuthMode("signup"));
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) {
+        authStatus.textContent = "ไม่สามารถเชื่อมต่อระบบสมาชิกได้ (กรุณาเช็กอินเทอร์เน็ต)";
+        return;
+      }
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const displayName = document.getElementById("auth-name").value.trim();
+
+      if (!email || password.length < 6) {
+        authStatus.textContent = "กรุณากรอกอีเมลและรหัสผ่านอย่างน้อย 6 ตัวอักษรครับ";
+        announce(authStatus.textContent);
+        return;
+      }
+
+      authSubmitBtn.disabled = true;
+      authStatus.textContent = authMode === "signup" ? "กำลังสมัครสมาชิก..." : "กำลังเข้าสู่ระบบ...";
+
+      try {
+        if (authMode === "signup") {
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: { data: { display_name: displayName || email.split("@")[0] } },
+          });
+          if (error) throw error;
+          if (data.session && data.user) {
+            updateAuthUI(data.user);
+            authStatus.textContent = "สมัครสมาชิกและเข้าสู่ระบบสำเร็จ!";
+          } else {
+            authStatus.textContent = "สมัครสมาชิกสำเร็จ! กรุณาตรวจสอบอีเมลของคุณเพื่อกดยืนยันบัญชีครับ";
+          }
+        } else {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          updateAuthUI(data.user);
+          authStatus.textContent = "เข้าสู่ระบบสำเร็จ!";
+        }
+      } catch (err) {
+        authStatus.textContent = `เกิดข้อผิดพลาด: ${err.message || "ไม่สามารถดำเนินการได้"}`;
+      } finally {
+        authSubmitBtn.disabled = false;
+        announce(authStatus.textContent);
+      }
+    });
+
+    refreshLicensesBtn.addEventListener("click", () => {
+      if (currentUser) loadMemberLicenses(currentUser);
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      if (!sb) return;
+      await sb.auth.signOut();
+      updateAuthUI(null);
+      authStatus.textContent = "ออกจากระบบเรียบร้อยแล้ว";
+      announce("ออกจากระบบเรียบร้อยแล้ว");
+    });
+
+    if (sb) {
+      sb.auth.getSession().then(({ data }) => {
+        updateAuthUI(data && data.session ? data.session.user : null);
+      });
+      sb.auth.onAuthStateChange((_event, session) => {
+        updateAuthUI(session ? session.user : null);
+      });
+    }
+  }
 })();

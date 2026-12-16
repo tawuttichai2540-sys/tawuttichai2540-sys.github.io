@@ -596,6 +596,41 @@ textarea {
   color: var(--primary);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.member-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.member-box p {
+  margin: 4px 0;
+}
+
+.modal-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
 @media (max-width: 820px) {
   .hero-grid,
   .contact-layout {
