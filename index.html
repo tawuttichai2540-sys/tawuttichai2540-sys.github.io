@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wuttichai Studio — ซอฟต์แวร์ เกม และบริการพัฒนา</title>
+  <meta
+    name="description"
+    content="แหล่งรวมซอฟต์แวร์ เกม 2D และบริการพัฒนาโปรแกรมที่ออกแบบให้ใช้งานได้จริง รองรับโปรแกรมอ่านหน้าจอ (Screen Reader) เต็มรูปแบบ"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Wuttichai Studio หน้าแรก">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>Wuttichai Studio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="#products">สินค้าและบริการ</a>
+        <a href="#features">จุดเด่น</a>
+        <a href="#faq">คำถามที่พบบ่อย</a>
+        <a href="#contact">ติดต่อ / สั่งซื้อ</a>
+      </nav>
+
+      <button
+        type="button"
+        id="open-cart-btn"
+        class="cart-trigger"
+        aria-haspopup="dialog"
+        aria-controls="cart-modal"
+      >
+        ตะกร้า (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">ACCESSIBLE SOFTWARE &amp; DIGITAL STORE</p>
+          <h1>ซอฟต์แวร์ เกม และบริการ<br />ที่ทุกคนใช้งานได้จริง</h1>
+          <p class="hero-lead">
+            รวมเครื่องมือจัดการเสียงระดับมืออาชีพ เกม 2D พร้อมระบบเสียง Stereo
+            และบริการพัฒนาโปรแกรมที่รองรับคีย์บอร์ดและ Screen Reader อย่างเต็มรูปแบบ
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">เลือกดูสินค้า &amp; บริการ</a>
+            <a
+              href="https://tawuttichai.gumroad.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              ซื้อ License Key บน Gumroad
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="ไฮไลต์สินค้าแนะนำ">
+          <div class="badge">แนะนำ</div>
+          <h2>SoundPlayer 2.0</h2>
+          <p>
+            โปรแกรมเล่นสื่อ ตัดต่อเสียง แยกเสียงร้อง AI ถอดข้อความ Whisper
+            แปลง PDF เป็น Word และอัดเสียงในตัวเดียว
+          </p>
+          <ul class="mini-list">
+            <li>ทดลองใช้ฟรีฟีเจอร์ละ 3 ครั้ง</li>
+            <li>เล่นไฟล์และ Playlist ฟรีไม่จำกัด</li>
+            <li>รองรับ NVDA / JAWS 100%</li>
+          </ul>
+          <a
+            href="https://tawuttichai.itch.io/soundplayer-20"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold btn-full"
+          >
+            ดาวน์โหลดทดลองใช้ (Windows)
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>สินค้าและบริการ</h2>
+          <p>เลือกหมวดหมู่ที่ต้องการ หรือเพิ่มลงตะกร้าเพื่อสรุปรายการสั่งซื้อ</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="กรองตามหมวดหมู่">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            ทั้งหมด
+          </button>
+          <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">
+            ซอฟต์แวร์
+          </button>
+          <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">
+            เกม
+          </button>
+          <button type="button" class="filter-btn" data-filter="service" aria-pressed="false">
+            บริการพัฒนา
+          </button>
+        </div>
+
+        <div id="product-grid" class="product-grid">
+          <article class="card" data-category="software">
+            <div class="card-top">
+              <span class="tag">Software</span>
+              <span class="price">฿350 / ตลอดชีพ</span>
+            </div>
+            <h3>SoundPlayer 2.0 (Pro License Key)</h3>
+            <p>
+              ปลดล็อกใช้งานไม่จำกัดทุกฟีเจอร์: ตัดต่อเสียง, แยกเสียงร้อง Demucs,
+              ถอดเสียง Whisper, อัดเสียง, ดาวน์โหลด YouTube และแปลง PDF เป็น Word
+            </p>
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn btn-primary add-to-cart"
+                data-id="soundplayer-pro"
+                data-name="SoundPlayer 2.0 (Pro License Key)"
+                data-price="350"
+              >
+                เพิ่มลงตะกร้า
+              </button>
+              <a
+                href="https://tawuttichai.gumroad.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                ซื้อผ่าน Gumroad
+              </a>
+            </div>
+          </article>
+
+          <article class="card" data-category="game">
+            <div class="card-top">
+              <span class="tag tag-game">2D Game</span>
+              <span class="price">ฟรี / สนับสนุน</span>
+            </div>
+            <h3>EchoGrid (2D Arcade &amp; Stereo Puzzle)</h3>
+            <p>
+              เกมอาร์เคด 2D บนตาราง 4 เลน พร้อมภาพตัวละคร Echo Pilot, เพลง Synthwave,
+              เสียงเตือน Stereo ซ้าย-ขวา และระบบเสียงพูด SAPI5
+            </p>
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn btn-primary add-to-cart"
+                data-id="echogrid-supporter"
+                data-name="EchoGrid Supporter Edition"
+                data-price="99"
+              >
+                เพิ่มลงตะกร้า (฿99)
+              </button>
+              <a
+                href="https://tawuttichai.itch.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                ดูบน itch.io
+              </a>
+            </div>
+          </article>
+
+          <article class="card" data-category="service">
+            <div class="card-top">
+              <span class="tag tag-service">Service</span>
+              <span class="price">เริ่มต้น ฿1,500</span>
+            </div>
+            <h3>บริการพัฒนาโปรแกรม &amp; เว็บไซต์ Accessibility</h3>
+            <p>
+              รับเขียนโปรแกรม Windows (Python), เว็บ Landing Page, และปรับปรุงแอปให้รองรับ
+              NVDA / JAWS / TalkBack ตามมาตรฐานการเข้าถึง
+            </p>
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn btn-primary add-to-cart"
+                data-id="custom-dev"
+                data-name="บริการพัฒนาโปรแกรม / เว็บ Accessibility"
+                data-price="1500"
+              >
+                เพิ่มลงตะกร้า
+              </button>
+              <a href="#contact" class="btn btn-outline">สอบถามรายละเอียด</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>ทำไมต้องเลือกใช้บริการของเรา</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-box">
+            <h3>รองรับ Screen Reader เต็มรูปแบบ</h3>
+            <p>ออกแบบและทดสอบจริงร่วมกับ NVDA, JAWS และคีย์บอร์ดล้วนทุกหน้าจอ</p>
+          </div>
+          <div class="feature-box">
+            <h3>อัปเดตและดูแลต่อเนื่อง</h3>
+            <p>มีระบบตรวจสอบอัปเดตในตัว พร้อมรับฟังฟีดแบ็กเพื่อพัฒนาฟีเจอร์ใหม่</p>
+          </div>
+          <div class="feature-box">
+            <h3>ชำระเงินสะดวกทั้งไทยและสากล</h3>
+            <p>รองรับบัตรเครดิต/เดบิตผ่าน Gumroad และสรุปรายการสั่งซื้อผ่าน PromptPay</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2>คำถามที่พบบ่อย (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>ทดลองใช้ SoundPlayer 2.0 ฟรีก่อนได้ไหม?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>ได้ครับ สามารถดาวน์โหลดตัวติดตั้งไปเล่นไฟล์เสียงและ Playlist ได้ฟรีไม่จำกัด ส่วนฟีเจอร์เสริมและ AI ทดลองใช้ได้ฟรีฟีเจอร์ละ 3 ครั้งครับ</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>ซื้อ License Key แล้วใช้งานได้กี่เครื่อง?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>นำคีย์ที่ได้รับจาก Gumroad หรือผู้พัฒนามากรอกในปุ่ม License ภายในโปรแกรมเพื่อปลดล็อกใช้งานไม่จำกัดได้ทันทีครับ</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>ต้องการจ้างทำเว็บไซต์หรือโปรแกรมเฉพาะทาง ต้องเตรียมอะไรบ้าง?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>เพียงแจ้งรายละเอียดงานที่ต้องการผ่านแบบฟอร์มด้านล่าง หรือส่งรายการจากตะกร้าเข้ามาคุยขอบเขตและราคาก่อนเริ่มงานได้ครับ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2>ติดต่อสอบถาม / แจ้งสั่งซื้อ</h2>
+          <p>กรอกข้อมูลเพื่อให้ทีมงานติดต่อกลับ หรือแจ้งรายการที่ต้องการสั่งซื้อ</p>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-row">
+            <label for="contact-name">ชื่อของคุณ</label>
+            <input id="contact-name" name="name" type="text" required placeholder="เช่น วุฒิชัย" />
+          </div>
+          <div class="form-row">
+            <label for="contact-email">อีเมล หรือ LINE ID</label>
+            <input id="contact-email" name="contact" type="text" required placeholder="name@example.com หรือ @lineid" />
+          </div>
+          <div class="form-row">
+            <label for="contact-msg">รายละเอียดสินค้า / งานที่สนใจ</label>
+            <textarea id="contact-msg" name="message" rows="4" required placeholder="พิมพ์ข้อความของคุณ..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">ส่งข้อความ</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Wuttichai Studio — All rights reserved.</p>
+      <div class="footer-links">
+        <a href="https://github.com/tawuttichai2540-sys/soundplayer-pro" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://tawuttichai.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad</a>
+        <a href="https://tawuttichai.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Cart Modal -->
+  <div id="cart-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="modal-backdrop" data-close-cart></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="cart-title">ตะกร้าสินค้า</h2>
+        <button type="button" id="close-cart-btn" class="btn btn-outline" aria-label="ปิดหน้าต่างตะกร้า">ปิด</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <p class="cart-total">ยอดรวม: <strong id="cart-total">฿0</strong></p>
+        <div class="card-actions">
+          <button type="button" id="copy-order-btn" class="btn btn-primary">คัดลอกสรุปคำสั่งซื้อ</button>
+          <button type="button" id="clear-cart-btn" class="btn btn-outline">ล้างตะกร้า</button>
+        </div>
+        <p id="cart-feedback" class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
