@@ -176,8 +176,23 @@
     });
   });
 
-  // Contact Form
-  contactForm.addEventListener("submit", (e) => {
+  const copyLineBtn = document.getElementById("copy-line-btn");
+  const quickContactStatus = document.getElementById("quick-contact-status");
+  if (copyLineBtn) {
+    copyLineBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("0646450210");
+        quickContactStatus.textContent = "คัดลอกเบอร์/LINE ID: 0646450210 เรียบร้อยแล้ว";
+        announce("คัดลอก LINE ID 0646450210 แล้ว");
+      } catch {
+        quickContactStatus.textContent = "LINE ID: 0646450210";
+      }
+    });
+  }
+
+  // Contact Form -> FormSubmit AJAX to tawuttichai2540@gmail.com
+  const submitBtn = document.getElementById("contact-submit-btn");
+  contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("contact-name").value.trim();
     const contact = document.getElementById("contact-email").value.trim();
@@ -185,11 +200,43 @@
 
     if (!name || !contact || !msg) {
       formStatus.textContent = "กรุณากรอกชื่อ, ช่องทางติดต่อ และข้อความให้ครบถ้วนครับ";
+      announce(formStatus.textContent);
       return;
     }
 
-    formStatus.textContent = `ขอบคุณคุณ ${name} ครับ! ข้อความของคุณถูกบันทึกเรียบร้อย (สำหรับเว็บ Static สามารถเชื่อม Formspree หรือ EmailJS เพื่อส่งเข้าอีเมลจริงได้)`;
-    contactForm.reset();
+    if (submitBtn) submitBtn.disabled = true;
+    formStatus.textContent = "กำลังส่งข้อความ...";
+    announce("กำลังส่งข้อความ");
+
+    try {
+      const resp = await fetch("https://formsubmit.co/ajax/tawuttichai2540@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `[Wuttichai Studio] ข้อความใหม่จาก ${name}`,
+          name,
+          contact,
+          message: msg,
+        }),
+      });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      formStatus.textContent = `ส่งข้อความเรียบร้อยแล้วครับ คุณ ${name}! (หากเป็นการส่งครั้งแรก กรุณากด Confirm ในอีเมล tawuttichai2540@gmail.com 1 ครั้ง)`;
+      contactForm.reset();
+    } catch {
+      const mailto = `mailto:tawuttichai2540@gmail.com?subject=${encodeURIComponent(
+        `[Wuttichai Studio] ติดต่อจาก ${name}`
+      )}&body=${encodeURIComponent(`ชื่อ: ${name}\nติดต่อกลับ: ${contact}\n\n${msg}`)}`;
+      formStatus.textContent = "ไม่สามารถส่งอัตโนมัติได้ กำลังเปิดแอปอีเมลของคุณ...";
+      window.location.href = mailto;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      announce(formStatus.textContent);
+    }
   });
 
   renderCart();

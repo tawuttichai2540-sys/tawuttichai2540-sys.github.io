@@ -541,8 +541,64 @@ textarea {
   font-size: 1.1rem;
 }
 
+.card-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.payment-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.payment-card h3,
+.contact-form h3 {
+  margin: 0;
+}
+
+.qr-img {
+  width: min(240px, 100%);
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: #fff;
+}
+
+.pay-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.quick-contacts {
+  display: grid;
+  gap: 8px;
+}
+
+.quick-contacts p {
+  margin: 0;
+}
+
+.quick-contacts a {
+  color: var(--primary);
+}
+
 @media (max-width: 820px) {
-  .hero-grid {
+  .hero-grid,
+  .contact-layout {
     grid-template-columns: 1fr;
   }
 }

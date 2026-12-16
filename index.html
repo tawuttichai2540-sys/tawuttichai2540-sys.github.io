@@ -139,10 +139,24 @@
               >
                 ซื้อผ่าน Gumroad
               </a>
+              <a
+                href="https://github.com/tawuttichai2540-sys/soundplayer-pro/releases/download/v2.0.0/SoundPlayer_2.0_Setup.exe"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                ดาวน์โหลด .exe
+              </a>
             </div>
           </article>
 
           <article class="card" data-category="game">
+            <img
+              src="assets/echogrid_cover.png"
+              alt="ภาพหน้าปกเกม EchoGrid แสดงยาน Resonator บนทางด่วนไซเบอร์ 4 เลน"
+              class="card-cover"
+              loading="lazy"
+            />
             <div class="card-top">
               <span class="tag tag-game">2D Game</span>
               <span class="price">ฟรี / สนับสนุน</span>
@@ -262,28 +276,62 @@
     </section>
 
     <section id="contact" class="section section-alt">
-      <div class="container narrow">
+      <div class="container">
         <div class="section-head">
-          <h2>ติดต่อสอบถาม / แจ้งสั่งซื้อ</h2>
-          <p>กรอกข้อมูลเพื่อให้ทีมงานติดต่อกลับ หรือแจ้งรายการที่ต้องการสั่งซื้อ</p>
+          <h2>ชำระเงิน (PromptPay) &amp; ติดต่อสั่งซื้อ</h2>
+          <p>สแกน PromptPay หรือส่งข้อความผ่านฟอร์มเพื่อรับ License Key และสอบถามงานพัฒนา</p>
         </div>
 
-        <form id="contact-form" class="contact-form" novalidate>
-          <div class="form-row">
-            <label for="contact-name">ชื่อของคุณ</label>
-            <input id="contact-name" name="name" type="text" required placeholder="เช่น วุฒิชัย" />
-          </div>
-          <div class="form-row">
-            <label for="contact-email">อีเมล หรือ LINE ID</label>
-            <input id="contact-email" name="contact" type="text" required placeholder="name@example.com หรือ @lineid" />
-          </div>
-          <div class="form-row">
-            <label for="contact-msg">รายละเอียดสินค้า / งานที่สนใจ</label>
-            <textarea id="contact-msg" name="message" rows="4" required placeholder="พิมพ์ข้อความของคุณ..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">ส่งข้อความ</button>
-          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-        </form>
+        <div class="contact-layout">
+          <aside class="payment-card" aria-label="ช่องทางชำระเงินและติดต่อด่วน">
+            <h3>โอนเงิน PromptPay &amp; แจ้งสลิป</h3>
+            <img
+              src="assets/promptpay_qr.jpg"
+              alt="คิวอาร์โค้ด PromptPay สำหรับชำระเงิน Wuttichai Studio"
+              class="qr-img"
+              loading="lazy"
+            />
+            <p class="pay-note">
+              หลังโอนเงิน กรุณาส่งสลิปหรือแจ้งชื่อสินค้าได้ทาง LINE หรืออีเมลด้านล่างเพื่อรับ License Key
+            </p>
+            <div class="quick-contacts">
+              <p><strong>LINE (เบอร์/ID):</strong> <span>0646450210</span></p>
+              <div class="card-actions">
+                <a
+                  href="https://line.me/ti/p/~0646450210"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  เปิดแชท LINE
+                </a>
+                <button type="button" id="copy-line-btn" class="btn btn-outline">
+                  คัดลอก LINE (0646450210)
+                </button>
+              </div>
+              <p><strong>อีเมล:</strong> <a href="mailto:tawuttichai2540@gmail.com">tawuttichai2540@gmail.com</a></p>
+              <p id="quick-contact-status" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </aside>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <h3>ส่งข้อความเข้าอีเมลโดยตรง</h3>
+            <div class="form-row">
+              <label for="contact-name">ชื่อของคุณ</label>
+              <input id="contact-name" name="name" type="text" required placeholder="เช่น วุฒิชัย" />
+            </div>
+            <div class="form-row">
+              <label for="contact-email">อีเมล หรือ LINE ID ของคุณ</label>
+              <input id="contact-email" name="contact" type="text" required placeholder="name@example.com หรือ LINE ID" />
+            </div>
+            <div class="form-row">
+              <label for="contact-msg">รายละเอียดสินค้า / งานที่สนใจ</label>
+              <textarea id="contact-msg" name="message" rows="5" required placeholder="พิมพ์ข้อความหรือวางรายการจากตะกร้า..."></textarea>
+            </div>
+            <button type="submit" id="contact-submit-btn" class="btn btn-primary">ส่งข้อความเข้าอีเมล</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
