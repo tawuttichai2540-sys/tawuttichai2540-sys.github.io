@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tawuttichai2540-sys.github.io/sitemap.xml
